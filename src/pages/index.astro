@@ -25,7 +25,7 @@ import {profile,research,publications,domains,artifacts} from '../data/profile.m
 </aside>
 </section>
 <section class="overview-grid section-space">
-<div class="bio-panel"><h2 class="icon-heading"><span class="heading-icon"><Icon name="user"/></span>Biography</h2>{profile.bio.map(p=><p>{p}</p>)}<a class="text-link" href="/career/">Education and professional experience <span aria-hidden="true">→</span></a></div>
+<div class="bio-panel"><h2 class="icon-heading"><span class="heading-icon"><Icon name="user"/></span>Academic &amp; Professional Biography</h2>{profile.bio.map(p=><p>{p}</p>)}<a class="text-link" href="/career/">Education and professional experience <span aria-hidden="true">→</span></a></div>
 <div class="focus-panel"><h2 class="icon-heading"><span class="heading-icon"><Icon name="target"/></span>Research focus</h2>
 {research.map((r,i)=><div class="focus-item"><span class="focus-icon" data-tone={i}><Icon name={focusIcons[i]}/></span><span>{r.title}</span></div>)}
 <a class="text-link" href="/research/">All research interests <span aria-hidden="true">→</span></a>

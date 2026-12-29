@@ -14,10 +14,14 @@ export const profile = {
   roles: ['Ph.D. Student, Computer and Cyber Sciences', 'CyberCorps® Scholarship for Service Scholar', 'Adjunct Professor of Cyber Operations', 'Retired U.S. Army Cyber Operations Officer'],
   // Replace null with '/headshot.webp' after providing an approved portrait.
   photo: '/headshot.webp',
-  summary: 'My research examines how heterogeneous cyber-physical and connected systems can be assessed for cybersecurity vulnerabilities while respecting safety, evidence integrity, and real-world operational constraints.',
+  summary: 'Roshane\'s research examines how heterogeneous cyber-physical and connected systems can be assessed for cybersecurity vulnerabilities while respecting safety, evidence integrity, and real-world operational constraints.',
   bio: [
-    'I am a cybersecurity researcher and educator pursuing a Ph.D. in Computer and Cyber Sciences at Augusta University. My work focuses on the security assessment of heterogeneous cyber-physical systems (CPS) and Extended Internet of Things (XIoT) environments.',
-    'As a retired U.S. Army Cyber Operations Officer and an Adjunct Professor of Cyber Operations at the University of Maryland Global Campus, I bring operational experience and technical leadership to applied cybersecurity research. I am a CyberCorps® Scholarship for Service scholar committed to advancing secure, resilient critical systems and public service.'
+    "Roshane Taylor is a cybersecurity researcher, educator, and retired U.S. Army Cyber Operations Officer. He is pursuing a Ph.D. in Computer and Cyber Sciences at Augusta University, where he serves as a Graduate Research Assistant. He also serves as an Adjunct Assistant Professor at the University of Maryland Global Campus and is a CyberCorps® Scholarship for Service scholar.",
+    "Roshane earned his Master of Science in Information Technology and Management with a concentration in Cybersecurity from the University of North Carolina at Greensboro and his Bachelor of Science in Information System Security, graduating Summa Cum Laude, from American Military University.",
+    "Prior to pursuing his doctoral studies, Roshane served in the United States Army, where his professional experience encompassed defensive cyberspace operations, cyber threat analysis, operational planning, technical leadership, and organizational training. His background bridges military cyber operations, academic research, and cybersecurity education.",
+    "His research focuses on the security assessment of heterogeneous cyber-physical systems (CPS) and Extended Internet of Things (XIoT) environments, encompassing the Internet of Medical Things (IoMT), Industrial Internet of Things (IIoT), and operational technology (OT). His research interests include safety-aware security assessment, configuration-state integrity and recovery, AI-assisted cybersecurity assessment, and experimental reproducibility.",
+    "Roshane's research emphasizes scientifically rigorous, evidence-driven methodologies that account for the safety and operational constraints of real-world systems. His work has been accepted and presented at the 2026 Annual Computer Security Applications Conference (ACSAC), and he has delivered an invited presentation at the Learning from Authoritative Security Experiment Results (LASER) Workshop.",
+    "His broader professional interests include critical infrastructure protection, applied cybersecurity research, cybersecurity education, and advancing secure and resilient systems in support of national security and public service."
   ]
 };
 export const research = [
@@ -28,9 +32,21 @@ export const research = [
   { title: 'AI-assisted assessment', description: 'Investigating human-guided AI techniques to support systematic cybersecurity analysis and evidence-grounded decision-making.' }
 ];
 export const domains = [
-  { title: 'IoMT', description: 'Internet of Medical Things; connected medical systems and devices.' },
-  { title: 'IIoT', description: 'Industrial Internet of Things; connected industrial components and systems.' },
-  { title: 'OT', description: 'Operational technology; systems and devices that monitor or interact with physical environments.' }
+  {
+    "title": "IoMT",
+    "description": "Internet of Medical Things — connected medical systems and devices.",
+    "examples": "Ultrasound systems, infusion pumps, patient monitors, and wearable medical sensors."
+  },
+  {
+    "title": "IIoT",
+    "description": "Industrial Internet of Things — connected industrial components and systems.",
+    "examples": "Industrial IoT gateways, smart sensors, connected industrial actuators, and condition-monitoring devices."
+  },
+  {
+    "title": "OT",
+    "description": "Operational technology — systems and devices that monitor or interact with physical environments.",
+    "examples": "Programmable logic controllers (PLCs), human–machine interfaces (HMIs), networked radiation detection instruments, and thermal imaging systems."
+  }
 ];
 export const publications = [
   { year: 2026, type: 'Conference paper', status: 'Accepted and presented; proceedings forthcoming', title: 'Safety-Aware Security Assessment of a Fielded Radiation Detection Device: The FLIR identiFINDER2', venue: 'Annual Computer Security Applications Conference (ACSAC)', location: 'Los Angeles, California', url: null },
