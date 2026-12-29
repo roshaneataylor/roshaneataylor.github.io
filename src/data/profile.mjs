@@ -48,27 +48,32 @@ export const career = [
   {period:'2019–2021', title:'Personnel Training Officer', org:'United States Army', detail:'Organizational training, planning and mentoring.'},
   {period:'2017–2019', title:'Lead Operations Specialist', org:'United States Army', detail:'Operational planning and coordination.'},
   {period:'2013–2017', title:'Infantry Team Leader', org:'United States Army', detail:'Team coordination, risk management and operational planning.'}
+];
 
 export const honors = [
   {
+    category: 'Academic recognition',
     title: 'CyberCorps® Scholarship for Service',
     org: 'National Science Foundation-funded program, Augusta University',
     period: '2026–Present',
     detail: 'Selected as a scholarship recipient supporting cybersecurity education and public service.'
   },
   {
+    category: 'Military recognition',
     title: 'Army Green to Gold — Active-Duty Option',
     org: 'United States Army',
     period: '2019',
     detail: 'Selected for the competitive enlisted-to-officer development pathway.'
   },
   {
+    category: 'Military recognition',
     title: 'Expert Infantryman Badge (EIB)',
     org: 'United States Army',
     period: '',
     detail: 'Recognition of infantry proficiency and professional excellence.'
   },
   {
+    category: 'Military recognition',
     title: 'Airborne and Air Assault Qualifications',
     org: 'United States Army',
     period: '',
