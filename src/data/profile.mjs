@@ -48,12 +48,34 @@ export const career = [
   {period:'2019–2021', title:'Personnel Training Officer', org:'United States Army', detail:'Organizational training, planning and mentoring.'},
   {period:'2017–2019', title:'Lead Operations Specialist', org:'United States Army', detail:'Operational planning and coordination.'},
   {period:'2013–2017', title:'Infantry Team Leader', org:'United States Army', detail:'Team coordination, risk management and operational planning.'}
-];
+
 export const honors = [
-  {title:'CyberCorps® Scholarship for Service', org:'National Science Foundation-funded program, Augusta University', period:'2026–Present', detail:'Selected as a scholarship recipient supporting continued cybersecurity education and public service.'},
-  {title:'Army Green to Gold — Active-Duty Option', org:'United States Army', period:'2019', detail:'Selected for the competitive enlisted-to-officer development pathway.'},
-  {title:'Expert Infantryman Badge', org:'United States Army', period:'', detail:'Military professional recognition.'}
+  {
+    title: 'CyberCorps® Scholarship for Service',
+    org: 'National Science Foundation-funded program, Augusta University',
+    period: '2026–Present',
+    detail: 'Selected as a scholarship recipient supporting cybersecurity education and public service.'
+  },
+  {
+    title: 'Army Green to Gold — Active-Duty Option',
+    org: 'United States Army',
+    period: '2019',
+    detail: 'Selected for the competitive enlisted-to-officer development pathway.'
+  },
+  {
+    title: 'Expert Infantryman Badge (EIB)',
+    org: 'United States Army',
+    period: '',
+    detail: 'Recognition of infantry proficiency and professional excellence.'
+  },
+  {
+    title: 'Airborne and Air Assault Qualifications',
+    org: 'United States Army',
+    period: '',
+    detail: 'Successful completion of specialized military qualification courses.'
+  }
 ];
+
 export const training = [
   'CompTIA Security+, Network+, and A+ (earned 2019)',
   'Cisco Certified Network Associate (earned 2020)',
