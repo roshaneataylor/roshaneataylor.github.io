@@ -2,9 +2,52 @@
 import Base from '../layouts/Base.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import {honors} from '../data/profile.mjs';
+const academics = honors.filter(h => h.category === 'Academic recognition');
+const military = honors.filter(h => h.category === 'Military recognition');
 ---
-<Base title="Honors & Service" active="Honors & Service">
-<SectionHeading title="Honors & Service" description="Selected professional recognition, military achievements, and public service."/>
-<div class="highlight-list">{honors.map(h=><article><div class="pub-type">{h.period||'Military recognition'}</div><h2>{h.title}</h2><p class="institution">{h.org}</p><p>{h.detail}</p></article>)}</div>
-<section class="section-space"><h2>Professional service</h2><p>Committed to advancing cybersecurity education, research collaboration, technical mentorship, and public service through academic and professional work.</p></section>
+<Base title="Honors & Service" active="Honors & Service" description="Academic recognition, selected military qualifications, and professional service.">
+<SectionHeading title="Honors & Service" description="Academic recognition, selected military qualifications, and professional service."/>
+<section class="honors-section" aria-labelledby="academic-recognition">
+  <h2 id="academic-recognition">Academic Recognition</h2>
+  <div class="academic-awards">
+  {academics.map(h => <article class="academic-award">
+    {h.period && <p class="pub-type">{h.period}</p>}
+    <h3>{h.title}</h3>
+    <p class="institution">{h.org}</p>
+    <p>{h.detail}</p>
+  </article>)}
+  </div>
+</section>
+<section class="honors-section" aria-labelledby="military-recognition">
+  <h2 id="military-recognition">Selected Military Recognition & Qualifications</h2>
+  <p class="military-intro">United States Army</p>
+  <div class="military-grid">
+  {military.map(h => <article class="military-card">
+    <h3>{h.title}</h3>
+    {h.period && <p class="military-period">{h.period}</p>}
+    <p>{h.detail}</p>
+  </article>)}
+  </div>
+</section>
+<section class="honors-section service-block" aria-labelledby="professional-service">
+  <h2 id="professional-service">Professional & Community Service</h2>
+  <p>Committed to advancing cybersecurity education, research collaboration, technical mentorship, and public service through academic and professional work.</p>
+</section>
 </Base>
+<style>
+  .honors-section + .honors-section { margin-top: 38px; }
+  .honors-section > h2 { margin: 0 0 15px; font-size: 1.55rem; }
+  .academic-awards { display: grid; gap: 14px; }
+  .academic-award { background: var(--pale); border-left: 4px solid var(--teal); padding: 23px 26px; }
+  .academic-award h3 { font-size: 1.4rem; margin: 4px 0 8px; }
+  .academic-award p:last-child, .military-card p:last-child, .service-block p:last-child { margin-bottom: 0; }
+  .military-intro { color: var(--muted); margin: -5px 0 14px; }
+  .military-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+  .military-card { border: 1px solid var(--line); padding: 18px 20px; background: white; }
+  .military-card h3 { font-size: 1.06rem; margin: 0 0 9px; }
+  .military-card p { font-size: 14px; }
+  .military-period { font-weight: 600; color: var(--teal); margin: 0 0 6px; }
+  .service-block { border-top: 1px solid var(--line); padding-top: 24px; }
+  @media (max-width: 820px) { .military-grid { grid-template-columns: 1fr; } .honors-section + .honors-section { margin-top: 28px; } }
+  @media (max-width: 640px) { .academic-award { padding: 18px; } .honors-section > h2 { font-size: 1.35rem; } }
+</style>
