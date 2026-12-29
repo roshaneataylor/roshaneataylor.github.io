@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import { profile } from '../data/profile.mjs';
 import '../styles/global.css';
 const {title, description=profile.summary, active=''} = Astro.props;
@@ -47,7 +48,7 @@ const person = { '@context':'https://schema.org','@type':'Person',name:profile.n
 <footer class="site-footer">
 <div class="footer-inner">
 <div><strong>{profile.name}</strong><br/><span>{profile.title} · {profile.affiliation}</span></div>
-<div class="footer-links">{profile.links.map(l=><a href={l.url}>{l.label}</a>)}<a href={'mailto:'+profile.email}>Email</a></div>
+<div class="footer-links">{profile.links.map(l=><a href={l.url}><Icon name={l.icon}/>{l.label}</a>)}<a href={'mailto:'+profile.email}><Icon name="mail"/>Email</a></div>
 </div>
 </footer>
 </body>

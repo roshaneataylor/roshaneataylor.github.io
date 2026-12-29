@@ -7,8 +7,9 @@ export const profile = {
   email: 'rostaylor@augusta.edu',
   teachingEmail: 'roshane.taylor@faculty.umgc.edu',
   links: [
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/roshane-taylor-70a236321/' },
-    { label: 'ORCID', url: 'https://orcid.org/0009-0004-4120-367X' }
+    { label: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/in/roshane-taylor-70a236321/' },
+    { label: 'ORCID', icon: 'orcid', url: 'https://orcid.org/0009-0004-4120-367X' },
+    { label: 'GitHub', icon: 'github', url: 'https://github.com/rataylo4' }
   ],
   roles: ['Ph.D. Student, Computer and Cyber Sciences', 'CyberCorps® Scholarship for Service Scholar', 'Adjunct Professor of Cyber Operations', 'Retired U.S. Army Cyber Operations Officer'],
   // Replace null with '/headshot.webp' after providing an approved portrait.

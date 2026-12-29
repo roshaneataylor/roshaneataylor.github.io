@@ -1,12 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import {profile} from '../data/profile.mjs';
 ---
 <Base title="Contact" active="Contact">
 <SectionHeading title="Contact" description="Connect regarding cybersecurity research, technical collaboration, and professional opportunities."/>
 <div class="contact-grid">
-<section class="feature-panel"><h2>Professional contact</h2><p class="institution">Augusta University</p><p>School of Computer and Cyber Sciences<br/>Augusta, Georgia, United States</p><a class="button primary" href={'mailto:'+profile.email}>Send an email →</a><p class="contact-email">{profile.email}</p><hr class="contact-divider"/><p class="institution">University of Maryland Global Campus</p><p>Faculty and teaching correspondence</p><a class="contact-email" href={'mailto:'+profile.teachingEmail}>{profile.teachingEmail}</a></section>
-<section><h2>Academic & professional profiles</h2>{profile.links.map(l=><a class="contact-link" href={l.url}><strong>{l.label}</strong><span aria-hidden="true">→</span></a>)}<p style="margin-top:24px">Résumé and curriculum vitae available upon request.</p></section>
+<section class="feature-panel contact-panel">
+<h2 class="icon-heading"><span class="heading-icon"><Icon name="mail"/></span>Professional contact</h2>
+<div class="contact-institution"><span class="focus-icon" data-tone="0"><Icon name="university"/></span><div><p class="institution">Augusta University</p><p>School of Computer and Cyber Sciences<br/>Augusta, Georgia, United States</p><a class="email-link" href={'mailto:'+profile.email}><Icon name="mail"/>{profile.email}</a></div></div>
+<hr class="contact-divider"/>
+<div class="contact-institution"><span class="focus-icon" data-tone="1"><Icon name="teaching"/></span><div><p class="institution">University of Maryland Global Campus</p><p>Faculty and teaching correspondence</p><a class="email-link" href={'mailto:'+profile.teachingEmail}><Icon name="mail"/>{profile.teachingEmail}</a></div></div>
+</section>
+<section class="feature-panel"><h2 class="icon-heading"><span class="heading-icon"><Icon name="network"/></span>Academic & professional profiles</h2>
+{profile.links.map(l=><a class={"contact-link "+l.icon} href={l.url}><span><Icon name={l.icon}/><strong>{l.label}</strong></span><Icon name="external"/></a>)}
+<a class="contact-link zenodo" href="https://zenodo.org/records/23507383"><span><Icon name="zenodo"/><strong>Zenodo research artifact</strong></span><Icon name="external"/></a>
+<p class="contact-note">Résumé and curriculum vitae available upon request.</p>
+</section>
 </div>
 </Base>
