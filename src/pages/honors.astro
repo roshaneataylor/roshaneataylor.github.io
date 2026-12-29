@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import {honors} from '../data/profile.mjs';
+---
+<Base title="Honors & Service" active="Honors & Service">
+<SectionHeading title="Honors & Service" description="Selected professional recognition, military achievements, and public service."/>
+<div class="highlight-list">{honors.map(h=><article><div class="pub-type">{h.period||'Military recognition'}</div><h2>{h.title}</h2><p class="institution">{h.org}</p><p>{h.detail}</p></article>)}</div>
+<section class="section-space"><h2>Professional service</h2><p>Committed to advancing cybersecurity education, research collaboration, technical mentorship, and public service through academic and professional work.</p></section>
+</Base>

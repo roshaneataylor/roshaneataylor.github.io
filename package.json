@@ -1,0 +1,15 @@
+{
+  "name": "roshane-taylor-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/check-build.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "astro": "7.5.4"
+  },
+  "private": true
+}

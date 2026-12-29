@@ -1,0 +1,8 @@
+---
+const {title, description, eyebrow} = Astro.props;
+---
+<header class="page-intro">
+  {eyebrow&&<div class="eyebrow">{eyebrow}</div>}
+  <h1>{title}</h1>
+  {description&&<p>{description}</p>}
+</header>

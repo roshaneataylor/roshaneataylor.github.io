@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import {profile} from '../data/profile.mjs';
+---
+<Base title="Contact" active="Contact">
+<SectionHeading title="Contact" description="Connect regarding cybersecurity research, technical collaboration, and professional opportunities."/>
+<div class="contact-grid">
+<section class="feature-panel"><h2>Professional contact</h2><p class="institution">Augusta University</p><p>School of Computer and Cyber Sciences<br/>Augusta, Georgia, United States</p><a class="button primary" href={'mailto:'+profile.email}>Send an email →</a><p class="contact-email">{profile.email}</p><hr class="contact-divider"/><p class="institution">University of Maryland Global Campus</p><p>Faculty and teaching correspondence</p><a class="contact-email" href={'mailto:'+profile.teachingEmail}>{profile.teachingEmail}</a></section>
+<section><h2>Academic & professional profiles</h2>{profile.links.map(l=><a class="contact-link" href={l.url}><strong>{l.label}</strong><span aria-hidden="true">→</span></a>)}<p style="margin-top:24px">Résumé and curriculum vitae available upon request.</p></section>
+</div>
+</Base>

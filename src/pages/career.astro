@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Timeline from '../components/Timeline.astro';
+import {education,career,training} from '../data/profile.mjs';
+---
+<Base title="Education & Career" active="Education & Career">
+<SectionHeading title="Education & Career" description="Academic credentials, technical leadership, cybersecurity operations, and research experience."/>
+<div class="career-grid">
+<section><h2>Academic education</h2><Timeline items={education}/><div class="training-panel"><h2>Certifications & training</h2><ul>{training.map(t=><li>{t}</li>)}</ul></div></section>
+<section><h2>Professional experience</h2><Timeline items={career}/></section>
+</div>
+</Base>

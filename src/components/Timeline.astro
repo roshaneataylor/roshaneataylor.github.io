@@ -1,0 +1,6 @@
+---
+const {items} = Astro.props;
+---
+<ol class="timeline">
+{items.map(i=><li><div class="timeline-period">{i.period}</div><div><h3>{i.title}</h3><div class="institution">{i.org}</div><p>{i.detail}</p></div></li>)}
+</ol>

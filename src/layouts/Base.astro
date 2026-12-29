@@ -1,0 +1,54 @@
+---
+import { profile } from '../data/profile.mjs';
+import '../styles/global.css';
+const {title, description=profile.summary, active=''} = Astro.props;
+const nav = [
+  ['Home','/'], ['Research','/research/'], ['Publications & Artifacts','/publications/'],
+  ['Education & Career','/career/'], ['Teaching','/teaching/'], ['Honors & Service','/honors/'], ['Contact','/contact/']
+];
+const fullTitle= title === 'Home' ? profile.name+' | '+profile.title : title+' | '+profile.name;
+const canonical=new URL(Astro.url.pathname, Astro.site ?? 'https://roshaneataylor.github.io');
+const person = { '@context':'https://schema.org','@type':'Person',name:profile.name,jobTitle:profile.title,affiliation:{'@type':'CollegeOrUniversity',name:profile.affiliation},url:String(Astro.site ?? 'https://roshaneataylor.github.io'),image:new URL(profile.photo, Astro.site ?? 'https://roshaneataylor.github.io').href,sameAs:profile.links.map(l=>l.url),knowsAbout:['Cyber-physical systems security','XIoT security','Operational technology','Safety-aware cybersecurity assessment']};
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#163b3e" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="/" aria-label="Roshane Taylor home">
+<span class="brand-mark" aria-hidden="true">RT</span>
+<span><strong>ROSHANE TAYLOR</strong><small>Cybersecurity Researcher</small></span>
+</a>
+<nav aria-label="Main navigation" class="desktop-nav">
+{nav.map(([label,url])=><a href={url} aria-current={active===label?'page':undefined}>{label}</a>)}
+</nav>
+<details class="mobile-nav">
+<summary>Menu</summary>
+<nav aria-label="Mobile navigation">{nav.map(([label,url])=><a href={url} aria-current={active===label?'page':undefined}>{label}</a>)}</nav>
+</details>
+</div>
+</header>
+<main id="main" class="shell"><slot /></main>
+<footer class="site-footer">
+<div class="footer-inner">
+<div><strong>{profile.name}</strong><br/><span>{profile.title} · {profile.affiliation}</span></div>
+<div class="footer-links">{profile.links.map(l=><a href={l.url}>{l.label}</a>)}<a href={'mailto:'+profile.email}>Email</a></div>
+</div>
+</footer>
+</body>
+</html>
