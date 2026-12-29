@@ -81,6 +81,21 @@ export const honors = [
   }
 ];
 
+export const service = [
+  {
+    title: 'Academic & Research Mentorship',
+    detail: 'Supporting student development, cybersecurity education, and research collaboration.'
+  },
+  {
+    title: 'Project Life Augusta',
+    detail: 'Community outreach and volunteer service.'
+  },
+  {
+    title: 'U.S. Army Child & Youth Services',
+    detail: 'Former Volunteer Sports Coach — supporting youth development, teamwork, and community engagement.'
+  }
+];
+
 export const training = [
   'CompTIA Security+, Network+, and A+ (earned 2019)',
   'Cisco Certified Network Associate (earned 2020)',
