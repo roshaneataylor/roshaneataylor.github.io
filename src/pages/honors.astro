@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import {honors} from '../data/profile.mjs';
+import {honors,service} from '../data/profile.mjs';
 const academics = honors.filter(h => h.category === 'Academic recognition');
 const military = honors.filter(h => h.category === 'Military recognition');
 ---
@@ -31,7 +31,12 @@ const military = honors.filter(h => h.category === 'Military recognition');
 </section>
 <section class="honors-section service-block" aria-labelledby="professional-service">
   <h2 id="professional-service">Professional & Community Service</h2>
-  <p>Committed to advancing cybersecurity education, research collaboration, technical mentorship, and public service through academic and professional work.</p>
+  <div class="service-list">
+  {service.map(s => <article class="service-item">
+    <h3>{s.title}</h3>
+    <p>{s.detail}</p>
+  </article>)}
+  </div>
 </section>
 </Base>
 <style>
@@ -48,6 +53,12 @@ const military = honors.filter(h => h.category === 'Military recognition');
   .military-card p { font-size: 14px; }
   .military-period { font-weight: 600; color: var(--teal); margin: 0 0 6px; }
   .service-block { border-top: 1px solid var(--line); padding-top: 24px; }
+  .service-list { display: grid; gap: 0; }
+  .service-item { padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .service-item:first-child { padding-top: 0; }
+  .service-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .service-item h3 { font-size: 1.08rem; margin: 0 0 5px; }
+  .service-item p { margin: 0; font-size: 15px; }
   @media (max-width: 820px) { .military-grid { grid-template-columns: 1fr; } .honors-section + .honors-section { margin-top: 28px; } }
   @media (max-width: 640px) { .academic-award { padding: 18px; } .honors-section > h2 { font-size: 1.35rem; } }
 </style>
