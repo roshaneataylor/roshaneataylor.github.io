@@ -100,7 +100,7 @@ export const honors = [
 export const memberships = [
   {
     title: 'Institute of Electrical and Electronics Engineers (IEEE)',
-    detail: 'Member · Central Savannah River Section'
+    detail: 'Member · Region 3 – Central Savannah River Section'
   }
 ];
 
