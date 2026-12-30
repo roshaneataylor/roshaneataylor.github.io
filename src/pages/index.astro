@@ -13,7 +13,7 @@ import {profile,research,publications,domains,artifacts} from '../data/profile.m
 <p class="hero-role">{profile.title}</p>
 <p class="hero-statement">{profile.summary}</p>
 <div class="hero-actions"><a class="button primary" href="/research/">Explore research <Icon name="arrow"/></a><a class="button secondary" href="/career/"><Icon name="briefcase"/>Education & career</a></div>
-<div class="profile-links">{profile.links.map(l=><a class={"profile-chip "+l.icon} href={l.url}><Icon name={l.icon}/>{l.label}<Icon name="external" class="chip-external"/></a>)}<a class="profile-chip zenodo" href="https://zenodo.org/records/23507383"><Icon name="zenodo"/>Zenodo<Icon name="external" class="chip-external"/></a><a class="profile-chip email" href={'mailto:'+profile.email}><Icon name="mail"/>{profile.email}</a></div>
+<div class="profile-links">{profile.links.map(l=><a class={"profile-chip "+l.icon} href={l.url} target="_blank" rel="noopener noreferrer"><Icon name={l.icon}/>{l.label}<Icon name="external" class="chip-external"/></a>)}<a class="profile-chip zenodo" href="https://zenodo.org/records/23507383" target="_blank" rel="noopener noreferrer"><Icon name="zenodo"/>Zenodo<Icon name="external" class="chip-external"/></a><a class="profile-chip email" href={'mailto:'+profile.email}><Icon name="mail"/>{profile.email}</a></div>
 </div>
 <aside class="hero-aside">
 <div class="portrait">
@@ -35,5 +35,5 @@ import {profile,research,publications,domains,artifacts} from '../data/profile.m
 <div class="section-top"><h2 class="icon-heading"><span class="heading-icon"><Icon name="book"/></span>Selected research & presentations</h2><a class="text-link" href="/publications/">Full record →</a></div>
 <div class="publication-preview">{publications.map((pub,i)=><article><span class="focus-icon" data-tone={i}><Icon name={i===0?"book":"mic"}/></span><span class="pub-type">{pub.type} · {pub.year}</span><h3>{pub.title}</h3><p>{pub.venue}</p><span class="status">{pub.status}</span></article>)}</div>
 </section>
-<section class="artifact-highlight section-space"><span class="pub-type artifact-label"><Icon name="archive"/>Open research artifact · {artifacts[0].version}</span><h2>{artifacts[0].title}</h2><p>{artifacts[0].description}</p><div class="hero-actions"><a class="button primary" href={artifacts[0].zenodo}><Icon name="zenodo"/>View on Zenodo <Icon name="external"/></a><a class="button secondary" href="/publications/">Research artifact details</a></div></section>
+<section class="artifact-highlight section-space"><span class="pub-type artifact-label"><Icon name="archive"/>Open research artifact · {artifacts[0].version}</span><h2>{artifacts[0].title}</h2><p>{artifacts[0].description}</p><div class="hero-actions"><a class="button primary" href={artifacts[0].zenodo} target="_blank" rel="noopener noreferrer"><Icon name="zenodo"/>View on Zenodo <Icon name="external"/></a><a class="button secondary" href="/publications/">Research artifact details</a></div></section>
 </Base>

@@ -14,8 +14,8 @@ import {profile} from '../data/profile.mjs';
 <div class="contact-institution"><span class="focus-icon" data-tone="1"><Icon name="teaching"/></span><div><p class="institution">University of Maryland Global Campus</p><p>Faculty and teaching correspondence</p><a class="email-link" href={'mailto:'+profile.teachingEmail}><Icon name="mail"/>{profile.teachingEmail}</a></div></div>
 </section>
 <section class="feature-panel"><h2 class="icon-heading"><span class="heading-icon"><Icon name="network"/></span>Academic & professional profiles</h2>
-{profile.links.map(l=><a class={"contact-link "+l.icon} href={l.url}><span><Icon name={l.icon}/><strong>{l.label}</strong></span><Icon name="external"/></a>)}
-<a class="contact-link zenodo" href="https://zenodo.org/records/23507383"><span><Icon name="zenodo"/><strong>Zenodo research artifact</strong></span><Icon name="external"/></a>
+{profile.links.map(l=><a class={"contact-link "+l.icon} href={l.url} target="_blank" rel="noopener noreferrer"><span><Icon name={l.icon}/><strong>{l.label}</strong></span><Icon name="external"/></a>)}
+<a class="contact-link zenodo" href="https://zenodo.org/records/23507383" target="_blank" rel="noopener noreferrer"><span><Icon name="zenodo"/><strong>Zenodo research artifact</strong></span><Icon name="external"/></a>
 <p class="contact-note">Résumé and curriculum vitae available upon request.</p>
 </section>
 </div>
