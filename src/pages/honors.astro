@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import {honors,service} from '../data/profile.mjs';
+import {honors,service,memberships} from '../data/profile.mjs';
 const academics = honors.filter(h => h.category === 'Academic recognition');
 const military = honors.filter(h => h.category === 'Military recognition');
 ---
-<Base title="Honors & Service" active="Honors & Service" description="Academic recognition, selected military qualifications, and professional service.">
-<SectionHeading title="Honors & Service" description="Academic recognition, selected military qualifications, and professional service."/>
+<Base title="Honors & Service" active="Honors & Service" description="Academic recognition, selected military qualifications, professional memberships, and service.">
+<SectionHeading title="Honors & Service" description="Academic recognition, selected military qualifications, professional memberships, and service."/>
 <section class="honors-section" aria-labelledby="academic-recognition">
   <h2 class="icon-heading" id="academic-recognition"><span class="heading-icon amber"><Icon name="award"/></span>Academic Recognition</h2>
   <div class="academic-awards">
@@ -27,6 +27,15 @@ const military = honors.filter(h => h.category === 'Military recognition');
     <h3>{h.title}</h3>
     {h.period && <p class="military-period">{h.period}</p>}
     <p>{h.detail}</p>
+  </article>)}
+  </div>
+</section>
+<section class="honors-section service-block" aria-labelledby="professional-memberships">
+  <h2 class="icon-heading" id="professional-memberships"><span class="heading-icon"><Icon name="network"/></span>Professional Memberships &amp; Affiliations</h2>
+  <div class="service-list">
+  {memberships.map(m => <article class="service-item">
+    <h3>{m.title}</h3>
+    <p>{m.detail}</p>
   </article>)}
   </div>
 </section>

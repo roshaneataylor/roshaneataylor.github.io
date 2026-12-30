@@ -97,6 +97,13 @@ export const honors = [
   }
 ];
 
+export const memberships = [
+  {
+    title: 'Institute of Electrical and Electronics Engineers (IEEE)',
+    detail: 'Member · Central Savannah River Section'
+  }
+];
+
 export const service = [
   {
     title: 'Academic & Research Mentorship',
